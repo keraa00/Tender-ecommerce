@@ -65,12 +65,21 @@ without a domain of your own — turn on 2-Step Verification, create an App
 Password, and under Authentication → SMTP enter `smtp.gmail.com`, port `465`,
 the Gmail address as user and the app password. Then:
 
-- Authentication → URL Configuration: Site URL `https://<project>.vercel.app`,
-  and redirect URLs `https://<project>.vercel.app/auth/confirm` and
-  `https://<project>.vercel.app/auth/callback`.
+- Authentication → URL Configuration: Site URL `https://<project>.vercel.app`.
+  Supabase falls back to the Site URL whenever it refuses a link's
+  destination, so while it still says `http://localhost:3000` a confirmation
+  link from the live site lands on localhost — on whatever session that
+  browser has there.
+- Redirect URLs: `https://<project>.vercel.app/**`. Use the wildcard rather
+  than listing `/auth/confirm` and `/auth/callback`: the app appends
+  `?next=…` to every emailed link, and `/**` is what covers it. If your local
+  `.env` points at this same Supabase project, add `http://localhost:3000/**`
+  too, or local sign-up and reset links stop working once the Site URL is
+  the live one.
 - The token-hash email templates from
-  [setup.md](setup.md#email-templates), if this is a fresh project. They carry
-  no host, so they need no change.
+  [setup.md](setup.md#email-templates), if the project doesn't have them yet —
+  Supabase's stock template only confirms in the browser that signed up. They
+  carry no host, so they need no change.
 - Authentication → Rate Limits: raise "emails per hour" if the default is too
   tight for your visitors.
 - Realtime → Settings: turn off public channel access. Live order alerts use
@@ -126,7 +135,7 @@ CSP (TND-16), staff roles (TND-17) and a least-privilege database role
 | `NEXT_PUBLIC_APP_URL` | `https://your-domain.com` — the apex, made the primary domain in Vercel, with `www` redirecting to it |
 | `NEXT_PUBLIC_ADMIN_HOST` | empty, so the admin host is derived as `admin.your-domain.com` |
 | Vercel → Domains | `your-domain.com` and `admin.your-domain.com` on the same project; no wildcard needed |
-| Supabase → Authentication → URL Configuration | `https://your-domain.com/auth/confirm` and `/auth/callback` |
+| Supabase → Authentication → URL Configuration | Site URL `https://your-domain.com`, redirect URL `https://your-domain.com/**` |
 | Stripe webhook | the same endpoint on `https://your-domain.com` |
 | Stripe keys | live `STRIPE_SECRET_KEY` and `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, once Stripe has reviewed the platform profile — and only with a business in a country where Stripe takes platforms |
 
