@@ -5,16 +5,20 @@ products and take payments. Each store is an isolated tenant with its own
 catalogue, orders and Stripe account, and the platform takes a commission (5%
 by default) at the moment of the charge.
 
-**Live demo:** coming soon
-<!-- TODO: replace with https://<project>.vercel.app once deployed -->
+**Live demo:** [tender-ecommerce.vercel.app](https://tender-ecommerce.vercel.app)
 
 > The demo runs Stripe in **test mode** and nothing is ever shipped. Sign up to
-> open your own store and try the seller side, or check out in a demo store with
-> card `4242 4242 4242 4242`, any future expiry and any CVC.
+> open your own store and try the seller side, or check out in
+> [Nordhavn Supply](https://tender-ecommerce.vercel.app/s/nordhavn-supply) or
+> [Rosewater Ceramics](https://tender-ecommerce.vercel.app/s/rosewater-ceramics)
+> with card `4242 4242 4242 4242`, any future expiry and any CVC. The other demo
+> stores have no connected Stripe account yet and take cash on delivery.
 
 | Landing page | Storefront |
 |---|---|
-| ![Tender landing page](docs/screenshots/landing.webp) | ![A demo storefront](docs/screenshots/storefront.webp) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/landing-dark.webp"><img alt="Tender landing page with the sale simulator" src="docs/screenshots/landing.webp"></picture> | ![A demo storefront](docs/screenshots/storefront.webp) |
+| **How it works** | **Demo stores** |
+| ![The three steps, from opening a store to getting paid](docs/screenshots/how-it-works.webp) | ![The demo stores, filtered by category](docs/screenshots/stores.webp) |
 | **Checkout** | **Seller admin** |
 | ![One-page checkout](docs/screenshots/checkout.webp) | ![Seller admin home](docs/screenshots/admin.webp) |
 
@@ -44,6 +48,9 @@ by default) at the moment of the charge.
   own Stripe Dashboard and synced back
 
 **Platform and accounts**
+- A landing page with a sale simulator that splits an order at the default
+  commission, auto-playing "how it works" steps, and the featured stores
+  filtered by category, in light and dark mode
 - Store moderation: feature stores on the landing page, or suspend them
 - Account settings: email change, password change, active sessions, data
   export and account deletion
@@ -172,13 +179,13 @@ src/
     api/               Stripe webhooks, daily cron sweep
   lib/                 domain logic: stores, products, checkout, discounts,
                        payments, shipping, orders, theme, i18n, db access
-  components/          UI for the storefront, seller admin, account settings
-                       and theme editor
+  components/          UI for the landing page, storefront, seller admin,
+                       account settings and theme editor
   proxy.ts             host routing for the admin subdomain
 prisma/                schema, migrations and seed data
 scripts/               storage setup and seed helpers
 tests/                 Vitest unit tests
-docs/                  setup, deployment, architecture, features
+docs/                  setup, deployment, architecture, features, screenshots
 ```
 
 ---
@@ -193,8 +200,9 @@ npm run lint
 ```
 
 The tests cover the pure logic: the discount engine, checkout pricing and
-shipping rates, money parsing, admin host routing, refunds, the cleanup sweep,
-form parsing and translations.
+shipping rates, money, cash on delivery, refunds, the cleanup sweep, the theme
+engine, product search, admin host routing, store and slug rules, form parsing
+and translations.
 
 ---
 
