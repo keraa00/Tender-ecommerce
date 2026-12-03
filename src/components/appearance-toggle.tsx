@@ -46,10 +46,10 @@ export function AppearanceToggle() {
       onClick={toggle}
       aria-label="Toggle dark mode"
       title="Toggle dark mode"
-      className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-border bg-surface/70 text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-accent"
+      className="relative grid h-10 w-10 cursor-pointer place-items-center rounded-[10px] border border-border bg-surface/70 text-muted transition-colors before:absolute before:-inset-0.5 hover:border-border-strong hover:bg-surface hover:text-primary-text"
     >
-      <MoonIcon className="col-start-1 row-start-1 h-4 w-4 transition duration-500 ease-out motion-reduce:transition-none home-dark:-rotate-90 home-dark:scale-0 home-dark:opacity-0" />
-      <SunIcon className="col-start-1 row-start-1 h-4 w-4 rotate-90 scale-0 opacity-0 transition duration-500 ease-out motion-reduce:transition-none home-dark:rotate-0 home-dark:scale-100 home-dark:opacity-100" />
+      <MoonIcon className="col-start-1 row-start-1 h-[18px] w-[18px] transition duration-500 ease-out motion-reduce:transition-none home-dark:-rotate-90 home-dark:scale-0 home-dark:opacity-0" />
+      <SunIcon className="col-start-1 row-start-1 h-[18px] w-[18px] rotate-90 scale-0 opacity-0 transition duration-500 ease-out motion-reduce:transition-none home-dark:rotate-0 home-dark:scale-100 home-dark:opacity-100" />
     </button>
   );
 }

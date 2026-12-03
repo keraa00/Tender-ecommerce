@@ -22,7 +22,7 @@ Paths below are as they run in single-host mode (local development and the
 
 | | |
 |---|---|
-| Landing | Lists the stores a platform admin has featured at `/` and `/stores` — a new store is not featured until one chooses it. `/terms` and `/privacy`, and a demo notice while `SITE.demo` is on (`src/lib/site.ts`). Light and dark mode |
+| Landing | Lists the stores a platform admin has featured at `/` and `/stores` — a new store is not featured until one chooses it. The home page (`src/components/home/`) adds a sale simulator that splits an order total by the default commission, auto-playing "how it works" steps, and the featured stores filtered by category (`stores.category`). `/terms` and `/privacy`, and a demo notice while `SITE.demo` is on (`src/lib/site.ts`). Light and dark mode, and no motion under reduced motion |
 | Store creation | `/dashboard/new` — slug validation with live availability checking |
 | Platform admin | `/dashboard/platform`, platform admins only (404 for anyone else) — every store with its owner, status and counts; feature a store on the landing page, or suspend it (storefront and checkout offline, nothing deleted) and lift the suspension |
 | Languages | Storefront and seller admin each in 12 languages — English, Arabic (right-to-left), Bosnian, Chinese, French, German, Italian, Japanese, Portuguese, Russian, Spanish and Turkish — chosen separately, so browsing a shop in German leaves the admin as it was. Only Tender's own copy is translated; product titles and descriptions are the seller's words and are shown as written (`src/lib/i18n/locales.ts`) |

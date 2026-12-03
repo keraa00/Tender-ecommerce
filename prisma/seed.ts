@@ -349,6 +349,7 @@ async function seedStore(store: SeedStore, images: Record<string, SeedImage[]>) 
     ...(store.cod ? codColumns(store.cod) : {}),
     // The demo stores are what the landing page shows.
     featured: true,
+    category: store.category,
   } satisfies Prisma.StoreUncheckedUpdateInput;
 
   const record = await db.store.upsert({

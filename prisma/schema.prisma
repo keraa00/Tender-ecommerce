@@ -215,6 +215,11 @@ model Store {
   /// appears on the front page by itself. A store need not be featured to be
   /// reached at its own address.
   featured    Boolean @default(false)
+  /// What the store sells, in a word ("Ceramics", "Coffee"): the filter chips
+  /// on the landing page and the label on its card there and on /stores. Null
+  /// leaves the store out of the chips, not out of the list. The seed sets it
+  /// for the demo stores; sellers have no field for it yet.
+  category    String?
 
   ownerId String @map("owner_id") @db.Uuid
 

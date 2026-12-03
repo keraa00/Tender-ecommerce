@@ -50,7 +50,8 @@ export async function listPublicStores(limit = 12) {
     orderBy: { createdAt: "asc" },
     take: limit,
     include: {
-      _count: { select: { products: true } },
+      // What a buyer can see: drafts and archived products are not counted.
+      _count: { select: { products: { where: { status: "ACTIVE" } } } },
       theme: { select: { published: true } },
     },
   });

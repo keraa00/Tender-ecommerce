@@ -46,6 +46,7 @@ function single(sku: string, priceCents: number, inventoryQty: number): SeedProd
 
 const kowhai: SeedStore = {
   slug: "kowhai-honey",
+  category: "Pantry",
   name: "Kōwhai Honey Co.",
   description:
     "Raw honey and beeswax from our own hives in the hills above Nelson. Extracted cold, jarred by hand, never blended.",
@@ -129,6 +130,7 @@ const kowhai: SeedStore = {
 
 const lindgren: SeedStore = {
   slug: "lindgren-knits",
+  category: "Apparel",
   name: "Lindgren Knits",
   description:
     "Knitwear from Swedish wool, knitted in a small mill outside Borås. Patterns our grandmothers would recognise.",
@@ -214,6 +216,7 @@ const lindgren: SeedStore = {
 
 const hygge: SeedStore = {
   slug: "hygge-linen",
+  category: "Home",
   name: "Hygge Linen",
   description:
     "Stonewashed linen for the bedroom and the table, cut and sewn in Aarhus. Softer every time it's washed.",
@@ -294,6 +297,7 @@ const hygge: SeedStore = {
 
 const bohemia: SeedStore = {
   slug: "bohemia-glassworks",
+  category: "Home",
   name: "Bohemia Glassworks",
   description:
     "Mouth-blown glass from a family workshop in the Jizera Mountains. Every piece has the small bubbles that prove it.",
@@ -374,6 +378,7 @@ const bohemia: SeedStore = {
 
 const anatolia: SeedStore = {
   slug: "anatolia-hammam",
+  category: "Apothecary",
   name: "Anatolia Hammam",
   description:
     "Hammam towels, olive-oil soap and copperware from the Grand Bazaar's oldest suppliers. Bath rituals, shipped from Istanbul.",
@@ -454,6 +459,7 @@ const anatolia: SeedStore = {
 
 const barroNegro: SeedStore = {
   slug: "barro-negro",
+  category: "Ceramics",
   name: "Barro Negro",
   description:
     "Black clay pottery and Zapotec weaving from the valleys of Oaxaca, bought direct from the families who make it.",
@@ -536,6 +542,7 @@ const barroNegro: SeedStore = {
 
 const rede: SeedStore = {
   slug: "rede-hammocks",
+  category: "Home",
   name: "Rede Hammocks",
   description:
     "Hand-loomed cotton hammocks from Ceará, the way they've been made for generations. Hang one, and the afternoon is gone.",
@@ -616,6 +623,7 @@ const rede: SeedStore = {
 
 const lionCity: SeedStore = {
   slug: "lion-city-tea",
+  category: "Tea",
   name: "Lion City Tea",
   description:
     "Loose-leaf tea and teaware from a shophouse on Tanjong Pagar Road. We taste every lot before it goes on the shelf.",
@@ -696,6 +704,7 @@ const lionCity: SeedStore = {
 
 const karoo: SeedStore = {
   slug: "karoo-leatherworks",
+  category: "Leather",
   name: "Karoo Leatherworks",
   description:
     "Full-grain leather goods cut and stitched by hand in Graaff-Reinet. Made to outlast the person who buys them.",
@@ -780,6 +789,7 @@ const karoo: SeedStore = {
 
 const siamSilk: SeedStore = {
   slug: "siam-silk-house",
+  category: "Textiles",
   name: "Siam Silk House",
   description:
     "Hand-woven Thai silk from weaving villages in Isan, sold in the colours they were dyed in. Bangkok-based since 1998.",
@@ -860,6 +870,7 @@ const siamSilk: SeedStore = {
 
 const groove: SeedStore = {
   slug: "groove-records",
+  category: "Music",
   name: "Groove Records",
   description:
     "A neighbourhood record shop in Detroit with a mail-order habit. Used vinyl, graded honestly, and everything to look after it.",
@@ -937,6 +948,7 @@ const groove: SeedStore = {
 
 const desertOud: SeedStore = {
   slug: "desert-oud",
+  category: "Fragrance",
   name: "Desert Oud",
   description:
     "Oud oil, attars and bakhoor, blended in Sharjah by a family that has worked with fragrance for three generations.",
@@ -1017,6 +1029,7 @@ const desertOud: SeedStore = {
 
 const carpathian: SeedStore = {
   slug: "carpathian-woodcraft",
+  category: "Home",
   name: "Carpathian Woodcraft",
   description:
     "Kitchenware and toys carved from beech and walnut in a village workshop in Maramureș. Oiled, never varnished.",

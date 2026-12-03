@@ -11,6 +11,7 @@ import { rootDb } from "@/lib/db/root";
 import { Prisma, StoreMemberRole, StoreStatus } from "@/lib/db/types";
 import type { AdminMessages } from "@/lib/i18n/admin";
 import { getAdminI18n } from "@/lib/i18n/server";
+import { DEFAULT_COMMISSION_BPS } from "@/lib/money";
 import { cancelPaymentIntent } from "@/lib/payments/intents";
 import {
   UnrecognisedImageError,
@@ -100,6 +101,7 @@ export async function createStoreAction(
         name,
         slug,
         description: description ?? null,
+        commissionBps: DEFAULT_COMMISSION_BPS,
         ownerId: user.id,
         // The owner is also a member. Every authorization check in the app
         // reads membership, so ownership never becomes a special case that a

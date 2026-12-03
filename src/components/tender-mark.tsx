@@ -1,10 +1,12 @@
 import { cn } from "@/lib/cn";
 
-type Size = "sm" | "lg";
+type Size = "sm" | "md" | "lg";
 
 const sizes: Record<Size, string> = {
-  /** Beside the "Tender" wordmark in the site header, footer and auth pages. */
+  /** Beside the "Tender" wordmark in the dashboard header, footer and auth pages. */
   sm: "h-6 w-6 rounded-md text-[11px]",
+  /** The landing pages' header. */
+  md: "h-[30px] w-[30px] rounded-lg text-sm",
   /** The theme card on the online store page. */
   lg: "h-14 w-14 rounded-xl text-2xl",
 };

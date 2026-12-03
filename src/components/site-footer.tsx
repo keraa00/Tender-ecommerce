@@ -31,7 +31,7 @@ export async function SiteFooter() {
 
   return (
     <footer className="border-t border-border bg-linear-to-b from-background via-home-mist to-home-sky">
-      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+      <div className="mx-auto w-full max-w-[1200px] px-6 py-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <Link

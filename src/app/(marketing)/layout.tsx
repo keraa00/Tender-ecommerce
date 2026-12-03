@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { SiteFooter } from "@/components/site-footer";
@@ -19,7 +20,7 @@ export default async function MarketingLayout({
   );
 
   return (
-    // `theme-home` re-points the colour tokens at the blue palette for these
+    // `theme-home` re-points the colour tokens at the landing palette for these
     // pages only — see globals.css. The dashboard keeps the neutral chrome.
     // `data-appearance` is the visitor's light/dark pick; without one the
     // palette follows the system.
@@ -32,15 +33,25 @@ export default async function MarketingLayout({
       className="theme-home relative isolate flex flex-1 flex-col overflow-x-clip bg-background text-foreground"
     >
       {SITE.demo ? (
+        // Inline flow rather than flex, so the sentence wraps word by word:
+        // two lines at most on a phone, one on a desktop.
         <p
           role="note"
-          className="border-b border-warning/30 bg-warning/10 px-4 py-2 text-center text-sm text-warning sm:px-6"
+          className="bg-home-ink px-4 py-2 text-center text-[13px] leading-5 text-balance text-home-ink-fg home-dark:border-b home-dark:border-border"
         >
-          Tender is a demo. Payments run in Stripe test mode and no order is
-          ever shipped — open a store to try the seller side.
+          <span className="me-2 inline-block rounded-full bg-home-amber px-2 text-xs leading-[18px] font-semibold text-home-ink">
+            Demo
+          </span>
+          Stripe test mode — nothing is charged or shipped.{" "}
+          <Link
+            href="/signup"
+            className="ms-1 inline-block font-medium whitespace-nowrap text-white underline-offset-4 hover:underline focus-visible:outline-white"
+          >
+            Try the seller side →
+          </Link>
         </p>
       ) : null}
-      <SiteHeader fullBleed appearanceToggle />
+      <SiteHeader landing />
       {children}
       <SiteFooter />
     </div>

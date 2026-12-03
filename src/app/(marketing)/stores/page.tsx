@@ -27,7 +27,7 @@ export default async function StoresPage() {
       />
 
       <main className="flex-1">
-        <section className="mx-auto w-full max-w-6xl px-4 pt-14 pb-12 sm:px-6 sm:pt-20">
+        <section className="mx-auto w-full max-w-[1200px] px-6 pt-14 pb-12 sm:pt-20">
           <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             Stores on Tender
           </h1>
@@ -41,9 +41,9 @@ export default async function StoresPage() {
         </section>
 
         {stores.length > 0 && (
-          <section className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
+          <section className="mx-auto w-full max-w-[1200px] px-6 pb-16">
             <div className="rounded-2xl border border-border bg-linear-to-br from-home-mist via-home-veil to-home-sky px-6 py-12 text-center shadow-sm">
-              <p className="bg-linear-to-r from-primary to-accent bg-clip-text text-4xl font-semibold tracking-tight text-transparent sm:text-5xl">
+              <p className="bg-linear-to-r from-primary-text to-accent bg-clip-text text-4xl font-semibold tracking-tight text-transparent sm:text-5xl">
                 + many more
               </p>
               <h2 className="mt-4 text-xl font-semibold tracking-tight">

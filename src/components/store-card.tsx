@@ -5,14 +5,20 @@ import type { CSSProperties } from "react";
 import { StoreMark } from "@/components/store-mark";
 import type { Store } from "@/lib/db/types";
 
-type StoreCardStore = Pick<
+export type StoreCardStore = Pick<
   Store,
-  "slug" | "name" | "description" | "logoUrl" | "accentColor"
+  "slug" | "name" | "description" | "logoUrl" | "accentColor" | "category"
 > & {
   /** The picture from the top of the store's home page — see `storeCoverImage`. */
   coverUrl: string | null;
 };
 
+/**
+ * A store on the landing pages (the home page's showcase and /stores): its
+ * cover photo with its category and size on top, then its name, pitch and
+ * address. The whole card is the link. Draws with the landing palette
+ * (`.theme-home`), which is the only place it appears.
+ */
 export function StoreCard({
   store,
   productCount,
@@ -26,16 +32,16 @@ export function StoreCard({
     <Link
       href={`/s/${store.slug}`}
       style={{ "--store-accent": accent } as CSSProperties}
-      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-[var(--store-accent)]"
+      className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-border bg-surface transition-[translate,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-border-strong hover:shadow-home-lift"
     >
-      <div className="relative aspect-[16/9] overflow-hidden bg-surface-subtle">
+      <div className="relative h-[190px] shrink-0 overflow-hidden bg-surface-subtle">
         {store.coverUrl ? (
           <Image
             src={store.coverUrl}
             alt=""
             fill
-            sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         ) : (
           <div
@@ -57,28 +63,33 @@ export function StoreCard({
             ) : null}
           </div>
         )}
+
+        {/* Over the photo, so white and ink in either scheme. */}
+        {store.category && (
+          <span className="absolute top-3 left-3 rounded-full bg-white px-2.5 py-1 text-xs font-medium text-home-ink shadow-sm">
+            {store.category}
+          </span>
+        )}
+        {typeof productCount === "number" && (
+          <span className="absolute right-3 bottom-3 rounded-full bg-home-ink/75 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm tabular">
+            {productCount} {productCount === 1 ? "product" : "products"}
+          </span>
+        )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-1.5 p-4">
-        <div className="flex items-center gap-2">
-          <span
-            aria-hidden
-            className="h-2.5 w-2.5 shrink-0 rounded-full"
-            style={{ backgroundColor: "var(--store-accent)" }}
-          />
-          <h3 className="font-medium tracking-tight">{store.name}</h3>
-        </div>
-
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-lg font-semibold tracking-tight">{store.name}</h3>
         {store.description && (
-          <p className="line-clamp-2 text-sm text-muted">{store.description}</p>
+          <p className="mt-1.5 line-clamp-2 text-[15px] text-pretty text-muted">
+            {store.description}
+          </p>
         )}
-
-        <p className="mt-auto pt-2 text-xs text-muted tabular">
-          /s/{store.slug}
-          {typeof productCount === "number" && (
-            <> · {productCount} {productCount === 1 ? "product" : "products"}</>
-          )}
-        </p>
+        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+          <span className="truncate font-mono text-[13px] text-muted-soft">/s/{store.slug}</span>
+          <span className="shrink-0 text-sm font-medium text-primary-text">
+            Visit store <span aria-hidden>→</span>
+          </span>
+        </div>
       </div>
     </Link>
   );

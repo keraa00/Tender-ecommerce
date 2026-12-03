@@ -105,6 +105,8 @@ export type SeedCod = {
 
 export type SeedStore = {
   slug: string;
+  /** A word for what it sells: the landing page's filter chips and card label. */
+  category: string;
   name: string;
   description: string;
   /** ISO 4217. Prices below are cents of it. */
@@ -147,6 +149,7 @@ const CONTIGUOUS_US = US_STATES.map((state) => state.code).filter(
 
 const nordhavn: SeedStore = {
   slug: "nordhavn-supply",
+  category: "Outdoor",
   name: "Nordhavn Supply",
   description:
     "Hard-wearing outdoor kit for cold, wet places. Made in small runs, built to be repaired rather than replaced.",
@@ -471,6 +474,7 @@ const nordhavn: SeedStore = {
 
 const rosewater: SeedStore = {
   slug: "rosewater-ceramics",
+  category: "Ceramics",
   name: "Rosewater Ceramics",
   description:
     "Small-batch stoneware, thrown and glazed by hand in a Lisbon studio. No two pieces come out quite the same.",
@@ -798,6 +802,7 @@ const rosewater: SeedStore = {
 
 const wildmoor: SeedStore = {
   slug: "wildmoor-apothecary",
+  category: "Apothecary",
   name: "Wildmoor Apothecary",
   description:
     "Soaps, balms and candles made in small batches in a Yorkshire mill town. Plant oils, essential oils, and nothing on the label you'd need to look up.",
@@ -1103,6 +1108,7 @@ const wildmoor: SeedStore = {
 
 const halden: SeedStore = {
   slug: "halden-coffee",
+  category: "Coffee",
   name: "Halden Coffee Roasters",
   description:
     "Specialty coffee roasted twice a week in Fitzroy, Melbourne. Light enough to taste where it's from, never so light it tastes sour.",
@@ -1397,6 +1403,7 @@ const halden: SeedStore = {
 
 const marlowe: SeedStore = {
   slug: "marlowe-paper",
+  category: "Stationery",
   name: "Marlowe Paper Co.",
   description:
     "Notebooks, fountain pens and desk things for people who still write by hand. Packed in a Mile End workshop in Montréal.",
@@ -1692,6 +1699,7 @@ const marlowe: SeedStore = {
 
 const bakar: SeedStore = {
   slug: "bakar-atelier",
+  category: "Coffee",
   name: "Bakar Atelier",
   description:
     "Hand-hammered copper from a family workshop in Sarajevo's old bazaar. Coffee sets, trays and lanterns, made and engraved the way they have been for four generations.",
@@ -1980,6 +1988,7 @@ const bakar: SeedStore = {
 
 const kehre: SeedStore = {
   slug: "kehre-velo",
+  category: "Outdoor",
   name: "Kehre Velo",
   description:
     "Cycling clothing and kit for long days in the mountains. Designed in Zürich and tested on every pass between here and the Stelvio.",

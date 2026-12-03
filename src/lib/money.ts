@@ -39,6 +39,15 @@ export function currencySymbol(currency: string, locale: string = DEFAULT_LOCALE
 }
 
 /**
+ * The platform's standard commission in basis points (500 = 5%): what a new
+ * store is opened with, and what the landing page quotes and simulates.
+ * Checkout charges the store's own `commissionBps`, which can differ (some
+ * demo stores are seeded at 6–7%). Keep in step with the column default in
+ * schema.prisma.
+ */
+export const DEFAULT_COMMISSION_BPS = 500;
+
+/**
  * Platform commission, rounded half-up to the nearest cent.
  *
  * Applied to the *post-discount* total: the platform takes a cut of what the

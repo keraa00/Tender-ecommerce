@@ -92,34 +92,66 @@
 .theme-home {
   color-scheme: light dark;
 
-  --background: light-dark(#f6faff, #07121f);
-  --foreground: light-dark(#0a1c33, #e7f0fb);
+  /* Ink on slate paper; dark is the same slate, deepened. */
+  --background: light-dark(#f7f8fb, #0b1020);
+  --foreground: light-dark(#0c0a09, #eef2f8);
 
-  --surface: light-dark(#ffffff, #0f1f33);
-  --surface-subtle: light-dark(#eaf3ff, #0c1a2b);
-  --surface-hover: light-dark(#dceafd, #16293f);
+  --surface: light-dark(#ffffff, #131b2e);
+  --surface-subtle: light-dark(#f8fafc, #0f1627);
+  --surface-hover: light-dark(#f1f5f9, #1a2440);
 
-  --border: light-dark(#cfe2fa, #1e3a5f);
-  --border-strong: light-dark(#a8caf2, #2d5280);
+  --border: light-dark(#e2e8f0, #243049);
+  --border-strong: light-dark(#cbd5e1, #34425f);
 
-  --muted: light-dark(#4e6a8d, #9db4cf);
+  --muted: light-dark(#475569, #a7b4c8);
+  /* Secondary grey for small labels. 4.5:1 on a surface, just under it on the
+     page background — keep it on cards. */
+  --muted-soft: light-dark(#64748b, #8d9bb2);
 
-  --primary: light-dark(#1d4ed8, #60a5fa);
-  --primary-foreground: light-dark(#f8fbff, #06101d);
+  /* The brand blue fills the same in both schemes: buttons, bars, active
+     borders. Blue *text* on dark needs a lighter tint to reach 4.5:1. */
+  --primary: #1d4ed8;
+  --primary-foreground: #ffffff;
+  --primary-text: light-dark(#1d4ed8, #8fb0ff);
 
-  --accent: light-dark(#0284c7, #38bdf8);
+  --accent: light-dark(#0369a1, #38bdf8);
 
   --success: light-dark(#15803d, #4ade80);
   --warning: light-dark(#b45309, #fbbf24);
   --danger: light-dark(#b91c1c, #f87171);
 
-  --ring: light-dark(#2563eb, #60a5fa);
+  --ring: light-dark(#1d4ed8, #8fb0ff);
 
-  --home-sky: light-dark(#d8e9fe, #0e2138);
-  --home-mist: light-dark(#eaf3ff, #0b192b);
-  --home-veil: light-dark(#f7fbff, #091320);
+  --home-sky: light-dark(#e3ebff, #102043);
+  --home-mist: light-dark(#eef3fd, #0d1833);
+  --home-veil: light-dark(#f7f8fb, #0b1020);
   --home-glow: light-dark(#93c5fd, #1d4ed8);
   --home-deep: light-dark(#1e40af, #bfdbfe);
+
+  /* The white bands (facts, stores) — a shade off the cards in dark, so a
+     card on a band still lifts. */
+  --home-band: light-dark(#ffffff, #0e1526);
+  /* Header nav links. */
+  --home-nav: light-dark(#334155, #cbd5e1);
+
+  /* The ink panels — demo bar and closing call to action — and what sits on
+     them. Dark in both schemes. */
+  --home-ink: light-dark(#0c0a09, #060a14);
+  --home-ink-fg: #e2e8f0;
+  --home-ink-muted: #cbd5e1;
+  --home-ink-line: #475569;
+
+  /* Tinted tiles: the seller's share, Tender's share, a live badge. */
+  --home-tint-primary: light-dark(#eff4ff, #16244a);
+  --home-tint-amber: light-dark(#fff7e6, #2b210d);
+  --home-tint-success: light-dark(#f0fdf4, #0f2a1b);
+
+  --home-amber: #f59e0b;
+  --home-amber-text: light-dark(#92400e, #fcd34d);
+  --home-green: light-dark(#16a34a, #22c55e);
+  --home-stripe: #635bff;
+  /* The dashed connectors between the "how it works" steps. */
+  --home-connector: light-dark(#94a3b8, #52617a);
 }
 
 .theme-home[data-appearance="light"] {
@@ -136,7 +168,7 @@
  */
 :root:has(.theme-home) {
   color-scheme: light dark;
-  background-color: light-dark(#f6faff, #07121f);
+  background-color: light-dark(#f7f8fb, #0b1020);
 }
 
 :root:has(.theme-home[data-appearance="light"]) {
@@ -168,6 +200,36 @@
   html:has(.theme-home) {
     scroll-behavior: smooth;
   }
+}
+
+/*
+ * Reduced motion on the landing pages means none at all: no entrances, no
+ * pulsing dots, no marching connectors, no lifts easing in. The scripted
+ * motion (step auto-play, the order feed) checks the same query.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .theme-home *,
+  .theme-home *::before,
+  .theme-home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/*
+ * Scroll reveal (`Reveal` in components/home): armed only by script, once the
+ * element is known to be below the fold, so without JavaScript — or already
+ * on screen — nothing is ever hidden.
+ */
+[data-reveal="armed"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+[data-reveal="shown"] {
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
@@ -207,6 +269,24 @@
   --color-home-veil: var(--home-veil);
   --color-home-glow: var(--home-glow);
   --color-home-deep: var(--home-deep);
+  --color-home-band: var(--home-band);
+  --color-home-nav: var(--home-nav);
+  --color-home-ink: var(--home-ink);
+  --color-home-ink-fg: var(--home-ink-fg);
+  --color-home-ink-muted: var(--home-ink-muted);
+  --color-home-ink-line: var(--home-ink-line);
+  --color-home-tint-primary: var(--home-tint-primary);
+  --color-home-tint-amber: var(--home-tint-amber);
+  --color-home-tint-success: var(--home-tint-success);
+  --color-home-amber: var(--home-amber);
+  --color-home-amber-text: var(--home-amber-text);
+  --color-home-green: var(--home-green);
+  --color-home-stripe: var(--home-stripe);
+  --color-home-connector: var(--home-connector);
+
+  /* Landing-page only (declared in `.theme-home`). */
+  --color-muted-soft: var(--muted-soft);
+  --color-primary-text: var(--primary-text);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -241,6 +321,35 @@
     }
     to {
       stroke-dashoffset: 0;
+    }
+  }
+}
+
+/*
+ * The landing page's depth and motion. Shadows are tinted slate for resting
+ * cards and brand blue for whatever is active or pressable.
+ */
+@theme {
+  --shadow-home-card: 0 30px 60px -30px rgb(15 23 42 / 0.3);
+  --shadow-home-lift: 0 26px 50px -24px rgb(15 23 42 / 0.35);
+  --shadow-home-active: 0 28px 56px -28px rgb(29 78 216 / 0.55);
+  --shadow-home-button: 0 10px 24px -10px rgb(29 78 216 / 0.6);
+
+  /* An entrance: up 16px out of nothing, long soft landing. */
+  --animate-home-rise: home-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* The connectors' dashes marching towards the next step. */
+  --animate-home-dash: home-dash 0.9s linear infinite;
+
+  @keyframes home-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @keyframes home-dash {
+    to {
+      background-position-x: 12px;
     }
   }
 }
